@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contagion-optimal-refresh-solver"
+version = "0.1.0"
+description = "Refresh-budget optimization over contagion graphs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Proto Labs"}]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+]
+
+[project.scripts]
+contagion-optimal-refresh-solver = "contagion_optimal_refresh_solver.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["contagion_optimal_refresh_solver*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
